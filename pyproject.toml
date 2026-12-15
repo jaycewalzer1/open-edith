@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "open-edith"
+version = "1.1.0"
+description = "Open-source alternative to Evolving Machines Edith (edith-1.1) and Evolve continuous agent evaluation & trace intelligence platform"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "pydantic>=2.9.0",
+    "httpx>=0.27.0",
+    "pillow>=10.4.0",
+    "pyyaml>=6.0.2",
+    "click>=8.1.7",
+    "rich>=13.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[project.scripts]
+open-edith = "open_edith.cli:main"
+oevolve = "open_edith.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/open_edith"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

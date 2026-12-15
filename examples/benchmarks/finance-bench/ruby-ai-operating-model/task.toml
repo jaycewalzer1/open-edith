@@ -1,0 +1,7 @@
+name = "ruby-ai-operating-model"
+timeout_sec = 300
+[resources]
+cpu = 2
+memory_gb = 4
+[verifier]
+mode = "separate"

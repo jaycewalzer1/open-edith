@@ -1,0 +1,7 @@
+name = "fpa-analyst-cac-dashboard-edit"
+timeout_sec = 600
+[resources]
+cpu = 2
+memory_gb = 4
+[verifier]
+mode = "separate"

@@ -1,0 +1,4 @@
+name = "finance-bench"
+version = "1.0.0"
+visibility = "private"
+focus = "Financial modeling"

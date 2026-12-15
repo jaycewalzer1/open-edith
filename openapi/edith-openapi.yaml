@@ -1,0 +1,85 @@
+openapi: 3.1.0
+info:
+  title: OpenEdith & OpenEvolve API
+  version: 1.1.0
+  summary: Open-source calibrated agent trajectory & multimodal decision API (edith-1.1 compatible) + continuous evaluation platform
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+servers:
+  - url: http://127.0.0.1:8420
+    description: Local OpenEdith Server
+paths:
+  /v1/decisions:
+    post:
+      operationId: createDecision
+      summary: Score an agent run (plain text, messages + base64 images, Harbor ATIF, or OTel OTLP) against 1-128 questions
+      responses:
+        "200":
+          description: Calibrated decision probabilities
+        "202":
+          description: Background decision.job queued
+  /v1/systemone:
+    post:
+      operationId: createSystemOneDecision
+      summary: TypeSafe Jev compatible decision endpoint (supports structured ATIF/OTel + top-level images)
+      responses:
+        "200":
+          description: Calibrated TypeSafe Jev decision map
+  /sglang/v1/decisions:
+    post:
+      operationId: createSglangDecision
+      summary: SGLang Decisions compatible endpoint
+      responses:
+        "200":
+          description: Calibrated SGLang decision map
+  /api/alpha/decisions:
+    post:
+      operationId: createOpenRouterDecision
+      summary: OpenRouter Decisions compatible endpoint
+      responses:
+        "200":
+          description: Calibrated OpenRouter decision response with usage.cost
+  /v1/models:
+    get:
+      operationId: listModels
+      summary: List decision models
+      responses:
+        "200":
+          description: Model list
+  /v1/jobs/{job_id}:
+    get:
+      operationId: getDecisionJob
+      summary: Poll asynchronous background decision job
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Completed decision response
+        "202":
+          description: Still queued or running
+  /api/v1/datasets/publish:
+    post:
+      operationId: publishDataset
+      summary: Publish a Harbor or adapted dataset and run 3-stage EnvCheck
+      responses:
+        "200":
+          description: Published dataset and EnvCheck report
+  /api/v1/jobs:
+    post:
+      operationId: startEvaluationJob
+      summary: Launch parallel sandboxed agent rollouts with separated verifier sandboxes and live Edith TraceCheck
+      responses:
+        "200":
+          description: Completed evaluation job and TraceCheck clusters
+  /api/v1/sql/query:
+    post:
+      operationId: queryTracesSql
+      summary: Execute a read-only SQL query over jobs, trials, trace_events, model_calls, and analyses
+      responses:
+        "200":
+          description: Query result rows and execution time

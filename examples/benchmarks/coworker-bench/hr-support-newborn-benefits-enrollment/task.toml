@@ -1,0 +1,4 @@
+name = "hr-support-newborn-benefits-enrollment"
+timeout_sec = 300
+[verifier]
+mode = "separate"

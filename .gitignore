@@ -1,0 +1,22 @@
+# Python & Virtualenvs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Node / TypeScript
+node_modules/
+
+# Local SQLite databases & OS files
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+
+# Local downloaded launch video references (kept locally, excluded from MIT repo)
+docs/launch-videos/

@@ -1,0 +1,4 @@
+name = "golf-superintendent-fertilizer-program"
+timeout_sec = 300
+[verifier]
+mode = "separate"

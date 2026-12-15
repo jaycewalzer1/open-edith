@@ -1,0 +1,3 @@
+name = "answer-leak-arr-ruling"
+timeout_sec = 300
+network_policy = "isolated"

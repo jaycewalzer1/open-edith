@@ -1,0 +1,4 @@
+name = "product-analyst-demo-day-question"
+timeout_sec = 300
+[verifier]
+mode = "separate"

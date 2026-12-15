@@ -1,0 +1,4 @@
+name = "coworker-bench"
+version = "1.0"
+visibility = "public"
+focus = "Simulated workplace"
